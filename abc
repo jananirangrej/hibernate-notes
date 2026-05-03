@@ -1,0 +1,6 @@
+@ExceptionHandler(MethodArgumentTypeMismatchException.class)
+public ResponseEntity<ApiResponse<String>> handleTypeMismatch(MethodArgumentTypeMismatchException ex) {
+    String error = "ID number honi chahiye, par aapne '" + ex.getValue() + "' bheja hai.";
+    return ResponseEntity.status(HttpStatus.BAD_REQUEST)
+                         .body(ApiResponse.error(error));
+}
